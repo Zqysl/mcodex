@@ -18,7 +18,7 @@ import {
 const program = new Command();
 
 program
-  .name("my-codex")
+  .name("mcodex")
   .description("Session-scoped Codex profile activator for GitHub-hosted encrypted profiles.")
   .version("0.1.0");
 
@@ -87,7 +87,7 @@ program
 
 program
   .command("doctor")
-  .description("Show local runtime details that affect my-codex activation.")
+  .description("Show local runtime details that affect mcodex activation.")
   .action(() => {
     process.stdout.write(`${JSON.stringify(inspectRuntime(), null, 2)}\n`);
   });
@@ -98,6 +98,6 @@ async function main(): Promise<void> {
 
 main().catch((error: unknown) => {
   const reason = error instanceof Error ? error.message : String(error);
-  process.stderr.write(`my-codex: ${reason}\n`);
+  process.stderr.write(`mcodex: ${reason}\n`);
   process.exit(1);
 });

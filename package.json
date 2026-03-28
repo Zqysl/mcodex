@@ -1,5 +1,5 @@
 {
-  "name": "my-codex",
+  "name": "mcodex",
   "version": "0.1.0",
   "description": "A session-scoped Codex profile activator for public GitHub-hosted encrypted profiles.",
   "homepage": "https://github.com/Zqysl/my-codex#readme",
@@ -12,6 +12,7 @@
   },
   "type": "module",
   "bin": {
+    "mcodex": "./dist/index.js",
     "my-codex": "./dist/index.js"
   },
   "files": [

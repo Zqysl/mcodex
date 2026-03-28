@@ -1,14 +1,17 @@
-# my-codex
+# mcodex
 
-`my-codex` is a lightweight tool that lets you activate your custom Codex anywhere, on any server, at any time.
+`mcodex` is a lightweight tool that lets you activate your Codex anywhere, on any server, at any time.
 
-The intended one-line UX is:
+Package name: `mcodex`  
+CLI aliases: `mcodex`, `my-codex`
+
+Just using:
 
 ```sh
-npx -y my-codex use <your-github-name>
+npx -y mcodex use <your-github-name>
 ```
 
-`my-codex` reads the Codex configuration stored in your GitHub fork and automatically launches Codex with your session configured.
+`mcodex` reads the Codex configuration stored in your GitHub fork and automatically launches Codex with your session configured.
 
 ## Quick Start
 
@@ -25,9 +28,9 @@ pnpm dev -- encrypt
 
 Push your profile to fork project
 
-Now use `my-codex` from any machine.
+Now use `mcodex` from any machine.
 ```sh
-npx -y my-codex use <your-github-name>
+npx -y mcodex use <your-github-name>
 ```
 
 
@@ -50,9 +53,9 @@ Named profile lookup:
 Examples:
 
 ```sh
-npx -y my-codex use zqysl
-npx -y my-codex use zqysl/work
-npx -y my-codex exec zqysl -- codex login status
+npx -y mcodex use zqysl
+npx -y mcodex use zqysl/work
+npx -y mcodex exec zqysl -- codex login status
 ```
 
 
@@ -80,11 +83,11 @@ MY_CODEX_PASSPHRASE='your-passphrase' pnpm dev -- encrypt --codex-home /path/to/
 ## Commands
 
 ```sh
-my-codex use <owner>
-my-codex use <owner>/<profile>
-my-codex exec <owner> -- codex
-my-codex encrypt [output]
-my-codex doctor
+mcodex use <owner>
+mcodex use <owner>/<profile>
+mcodex exec <owner> -- codex
+mcodex encrypt [output]
+mcodex doctor
 ```
 
 ### `encrypt`
@@ -92,7 +95,7 @@ my-codex doctor
 `encrypt` imports your current Codex setup and writes an encrypted `age` file.
 
 ```sh
-my-codex encrypt [output] --name default --mode shared
+mcodex encrypt [output] --name default --mode shared
 ```
 
 Useful options:
@@ -123,7 +126,7 @@ MY_CODEX_ASSUME_YES=1
 or:
 
 ```sh
-my-codex use <owner> --yes
+mcodex use <owner> --yes
 ```
 
 ### `doctor`

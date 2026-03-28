@@ -41,7 +41,7 @@ function requireCodexForUse(): string {
     return resolveExecutable("codex");
   } catch {
     throw new Error(
-      'Codex CLI is not available on PATH. Install `codex` first before running `my-codex use`.',
+      'Codex CLI is not available on PATH. Install `codex` first before running `mcodex use`.',
     );
   }
 }
@@ -181,7 +181,7 @@ export async function confirmAction(
 async function fetchText(url: string): Promise<string> {
   const response = await fetch(url, {
     headers: {
-      "user-agent": "my-codex",
+      "user-agent": "mcodex",
     },
   });
 
@@ -230,7 +230,7 @@ export async function prepareEnvironment(
   profile: CodexProfile,
   codexPath = resolveExecutable("codex"),
 ): Promise<PreparedEnvironment> {
-  const tempRoot = await mkdtemp(path.join(os.tmpdir(), "my-codex-"));
+  const tempRoot = await mkdtemp(path.join(os.tmpdir(), "mcodex-"));
   const binDir = path.join(tempRoot, "bin");
   await mkdir(binDir, { recursive: true });
   await writeCodexWrapper(binDir, codexPath, profile);
