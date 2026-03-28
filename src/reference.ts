@@ -1,4 +1,4 @@
-const DEFAULT_REPO = "my-codex";
+const DEFAULT_REPO = "mcodex";
 const DEFAULT_BRANCH = "main";
 const DEFAULT_PROFILE = "default";
 const PROFILE_EXTENSION = ".age";

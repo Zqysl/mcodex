@@ -15,7 +15,7 @@ describe("reference parsing", () => {
     expect(reference.profile).toBe("default");
     expect(reference.filePath).toBe("profiles/default.age");
     expect(reference.rawUrl).toBe(
-      "https://raw.githubusercontent.com/zqysl/my-codex/main/profiles/default.age",
+      "https://raw.githubusercontent.com/zqysl/mcodex/main/profiles/default.age",
     );
     expect(formatProfileReference(reference)).toBe("zqysl");
   });

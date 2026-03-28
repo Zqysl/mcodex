@@ -2,18 +2,17 @@
   "name": "mcodex",
   "version": "0.1.0",
   "description": "A session-scoped Codex profile activator for public GitHub-hosted encrypted profiles.",
-  "homepage": "https://github.com/Zqysl/my-codex#readme",
+  "homepage": "https://github.com/Zqysl/mcodex#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Zqysl/my-codex.git"
+    "url": "git+https://github.com/Zqysl/mcodex.git"
   },
   "bugs": {
-    "url": "https://github.com/Zqysl/my-codex/issues"
+    "url": "https://github.com/Zqysl/mcodex/issues"
   },
   "type": "module",
   "bin": {
-    "mcodex": "./dist/index.js",
-    "my-codex": "./dist/index.js"
+    "mcodex": "./dist/index.js"
   },
   "files": [
     "dist",

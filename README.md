@@ -1,56 +1,34 @@
 # mcodex
 
-`mcodex` is a lightweight tool that lets you activate your Codex anywhere, on any server, at any time.
-
-Package name: `mcodex`  
-CLI aliases: `mcodex`, `my-codex`
-
-Just using:
-
-```sh
-npx -y mcodex use <your-github-name>
-```
-
-`mcodex` reads the Codex configuration stored in your GitHub fork and automatically launches Codex with your session configured.
+Use your own Codex config anywhere.
 
 ## Quick Start
 
-Fork this repository.
-[github.com/Zqysl/my-codex/fork](https://github.com/Zqysl/my-codex/fork)
+1. Fork this repo:
+[github.com/Zqysl/mcodex/fork](https://github.com/Zqysl/mcodex/fork)
 
-Clone the frok project.
+2. In your fork, generate and push your encrypted profile:
 
-Generate an encrypted profile from your local Codex installation
 ```sh
 pnpm install
 pnpm dev -- encrypt
+git add profiles/default.age
+git commit -m "add codex profile"
+git push
 ```
 
-Push your profile to fork project
+`encrypt` reads these files automatically:
 
-Now use `mcodex` from any machine.
+- `~/.codex/auth.json`
+- `~/.codex/config.toml`
+
+3. Use it anywhere:
+
 ```sh
 npx -y mcodex use <your-github-name>
 ```
 
-
-## How It Works
-
-Default profile lookup:
-
-```text
-<your-github-name>
-  -> https://raw.githubusercontent.com/<your-github-name>/my-codex/main/profiles/default.age
-```
-
-Named profile lookup:
-
-```text
-<your-github-name>/<profile>
-  -> https://raw.githubusercontent.com/<your-github-name>/my-codex/main/profiles/<profile>.age
-```
-
-Examples:
+## Examples
 
 ```sh
 npx -y mcodex use zqysl
@@ -58,27 +36,28 @@ npx -y mcodex use zqysl/work
 npx -y mcodex exec zqysl -- codex login status
 ```
 
-
-### Custom profile names
-
-To create a named profile:
+Global install:
 
 ```sh
-MY_CODEX_PASSPHRASE='your-passphrase' pnpm dev -- encrypt ./profiles/work.age --name work
+npm i -g mcodex
+mcodex use <your-github-name>
 ```
 
-To create an isolated profile:
+## Profile Paths
 
-```sh
-MY_CODEX_PASSPHRASE='your-passphrase' pnpm dev -- encrypt ./profiles/work.age --name work --mode isolated
+Default profile:
+
+```text
+<your-github-name>
+-> https://raw.githubusercontent.com/<your-github-name>/mcodex/main/profiles/default.age
 ```
 
-To import from a custom Codex directory:
+Named profile:
 
-```sh
-MY_CODEX_PASSPHRASE='your-passphrase' pnpm dev -- encrypt --codex-home /path/to/.codex
+```text
+<your-github-name>/<profile>
+-> https://raw.githubusercontent.com/<your-github-name>/mcodex/main/profiles/<profile>.age
 ```
-
 
 ## Commands
 
@@ -90,69 +69,12 @@ mcodex encrypt [output]
 mcodex doctor
 ```
 
-### `encrypt`
-
-`encrypt` imports your current Codex setup and writes an encrypted `age` file.
+Useful examples:
 
 ```sh
-mcodex encrypt [output] --name default --mode shared
-```
-
-Useful options:
-
-- `--name <name>`: profile name, defaults to `default`
-- `--mode <shared|isolated>`: whether to reuse `~/.codex` or allocate a temporary `CODEX_HOME`
-- `--codex-home <path>`: import from a non-default Codex directory
-- `--yes`: skip confirmation prompts
-
-### `use`
-
-`use` launches Codex directly with your profile activated.
-
-It previews the profile source before passphrase entry, then previews the decrypted configuration before activation.
-
-### `exec`
-
-`exec` runs one command with your profile activated, without opening an interactive shell.
-
-### Automation
-
-For non-interactive usage, skip confirmation prompts with:
-
-```sh
-MY_CODEX_ASSUME_YES=1
-```
-
-or:
-
-```sh
+mcodex encrypt ./profiles/work.age --name work
+mcodex encrypt ./profiles/work.age --name work --mode isolated
+mcodex encrypt --codex-home /path/to/.codex
 mcodex use <owner> --yes
-```
-
-### `doctor`
-
-`doctor` prints local runtime details such as the `codex` path and current shell.
-
-## Shared vs Isolated
-
-- `shared`: reuse the existing `~/.codex` on the target machine
-- `isolated`: allocate a temporary `CODEX_HOME` for the activated shell
-
-Use `shared` if you only want to switch runtime settings such as:
-
-- `OPENAI_API_KEY`
-- `base_url`
-- `model_provider`
-- `model`
-
-Use `isolated` if you also want temporary state separation.
-
-
-## Development
-
-```sh
-pnpm install
-pnpm check
-pnpm test
-pnpm build
+MY_CODEX_ASSUME_YES=1 mcodex use <owner>
 ```

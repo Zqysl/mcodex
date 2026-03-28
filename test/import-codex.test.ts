@@ -14,7 +14,7 @@ afterEach(async () => {
 
 describe("importCodexProfile", () => {
   it("imports auth.json and config.toml into a profile", async () => {
-    const codexHome = await mkdtemp(path.join(os.tmpdir(), "my-codex-test-"));
+    const codexHome = await mkdtemp(path.join(os.tmpdir(), "mcodex-test-"));
     tempDirs.push(codexHome);
 
     await writeFile(
